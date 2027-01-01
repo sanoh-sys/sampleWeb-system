@@ -1,27 +1,28 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"*>
-<head>
-    <meta charset = "UTF-8">
-    <title>ログイン画面</title>
-</head>
-<body>
-<h2>ログイン画面</h2>
-<form th:action="@{/login}"method="post" th:object="${loginForm}">
+    <head>
+        <meta charset = "UTF-8">
+        <title>ログイン画面</title>
+    </head>
 
-  <div>
-    <label>ログインID</label>
-    <input type="text" th:field="*{loginId}">
-  </div>
+    <body>
+        <h2>ログイン画面</h2>
+        <p th:text="${errorMsg}"></p>
+        <form th:action="@{/login}"method="post" th:object="${loginForm}">
+            
+    <div>
+        <label>ログインID</label>
+        <input type="text" th:field="*{loginId}">
+    </div>
 
     <div>
-    <label>パスワード</label>
-    <input type="password" th:field="*{password}">
-  </div>
+        <label>パスワード</label>
+        <input type="password" th:field="*{password}">
+    </div>
 
     <div>
-    <input type="submit" value="ログイン">
-  </div>
-  
+        <input type="submit" value="ログイン">
+    </div>
 </form>
 </body>
 </html>
